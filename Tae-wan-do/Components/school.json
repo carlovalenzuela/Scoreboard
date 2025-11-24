@@ -1,0 +1,25 @@
+{
+    "school": {
+        "Marsu": {
+            "id": 1,
+            "img": "../assets/marsu.png",
+            "name": "Marinduque State University",
+            "value": "msc",
+            "athlete": ""
+        },
+        "Psu": {
+            "id": 2,
+            "img": "../assets/psu.png",
+            "name": "Palawan State University",
+            "value": "palsu",
+            "athlete": ""
+        },
+        "Cavsu": {
+            "id": 3,
+            "img": "../assets/cvsu.png",
+            "name": "Cavite State University",
+            "value": "cvsu",
+            "athlete": ""
+        }
+    }
+}

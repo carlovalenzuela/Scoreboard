@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Taek-wan-do Scoreboard</title>
+    <link rel="stylesheet" href="admin.css">
+
+</head>
+<body>
+    <nav class="navbar">
+        <img src="../assets/strasuc-logo-No_BG V2.png" alt="Logo" class="logo">
+    </nav>
+    <nav class="sidebar">
+        <ul>
+            <li class="active"><a href="admin.html">Input</a></li>
+            <li><a href="manage-users.html">Scoring</a></li>
+            <li><a href="logout.html">Logout</a></li>
+        </ul>
+    </nav>
+    <div class="content">
+        <h2>Category:</h2>
+        <select id="category-select">
+            <option value="Indi-Women">Individual (Women)</option>
+            <option value="Indi-Men">Individual (Men)</option>
+            <option value="Mix pair">Mix pair</option>
+            <option value="Team (Women)">Team (Women)</option>
+            <option value="Team (Men)">Team (Men)</option>
+        </select>
+        <button type="button" onclick="saveSchools()">Save Schools</button>
+        <button type="button" onclick="selectAllSchools()">Select all</button>
+        <div class="school-list" id="school-list">
+                    </div>
+    </div>
+   <script>
+        
+        // Function to dynamically populate the school list
+        function populateSchoolList(schools) {
+            const schoolList = document.getElementById('school-list');
+
+            // Clear any existing content
+            schoolList.innerHTML = '';
+
+            // Loop through the schools object
+            for (const key in schools) {
+                if (schools.hasOwnProperty(key)) {
+                    const school = schools[key];
+                    
+                    // Create the main label element
+                    const label = document.createElement('label');
+                    label.className = 'school-item';
+
+                    // Create the input checkbox
+                    const input = document.createElement('input');
+                    input.type = 'checkbox';
+                    input.name = 'school';
+                    input.value = school.value; // Use the value from the JSON
+
+                    // Create the image element
+                    const img = document.createElement('img');
+                    img.src = school.img;
+                    img.alt = `${school.name} Logo`;
+                    img.className = school.value; // Use the value as a class
+
+                    // Create the span for the school name
+                    const span = document.createElement('span');
+                    span.textContent = school.name;
+
+                    // Append all parts to the label
+                    label.appendChild(input);
+                    label.appendChild(img);
+                    label.appendChild(span);
+
+                    // Append the label to the school-list container
+                    schoolList.appendChild(label);
+                }
+            }
+        }
+        
+        // Function to fetch the JSON data and then populate the list
+        async function fetchAndPopulate() {
+            try {
+                // IMPORTANT: Ensure school.json is in the same directory as this HTML file
+                const response = await fetch('school.json'); 
+                const data = await response.json();
+                
+                // Pass the inner 'school' object to the population function
+                if (data && data.school) {
+                    populateSchoolList(data.school);
+                }
+            } catch (error) {
+                console.error('Error fetching school data:', error);
+                document.getElementById('school-list').innerHTML = 
+                    '<p style="color: red;">Could not load school list. Check if school.json exists.</p>';
+            }
+        }
+        
+        // Function to select all checkboxes (implementation for your button)
+        function selectAllSchools() {
+            const checkboxes = document.querySelectorAll('#school-list input[type="checkbox"]');
+            const allChecked = Array.from(checkboxes).every(checkbox => checkbox.checked);
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = !allChecked; // Toggle logic
+            });
+        }
+        
+        // Function to save selected schools (placeholder)
+        function saveSchools() {
+            const selectedSchools = Array.from(document.querySelectorAll('#school-list input[type="checkbox"]:checked'))
+                                         .map(checkbox => checkbox.value);
+            console.log("Selected Schools:", selectedSchools);
+            alert(`Saving schools: ${selectedSchools.join(', ')}`);
+            // Add your AJAX/fetch logic here to send the data to a server
+        }
+
+        // Start the process when the page loads
+        document.addEventListener('DOMContentLoaded', fetchAndPopulate);
+
+   </script>
+</body>
+</html>
